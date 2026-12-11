@@ -148,7 +148,7 @@ visita = f'''<section class="cab-pagina"><div class="envoltura"><h1>Visítanos</
 <a class="tarjeta" href="{WA}">{I_WA}<b>WhatsApp</b><span>Escríbenos</span></a>
 <a class="tarjeta" href="{MAPS}">{I_MAP}<b>Cómo llegar</b><span>Parquesol, Valladolid</span></a>
 </div>
-<div class="visita" style="padding-bottom:clamp(56px,8vw,96px)">
+<div class="visita" style="padding-bottom:clamp(36px,5vw,64px)">
 <div>{ESTADO}{HORARIO}<p style="margin-top:22px"><a class="vidrio" href="{IG}">{I_IG}Síguenos en Instagram</a></p></div>
 <iframe class="mapa" src="{EMBED}" title="Mapa de Obrador Balbino" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></div>'''
@@ -249,7 +249,7 @@ contacto = f'''<section class="cab-pagina"><div class="envoltura"><h1>Contacto</
 <a class="tarjeta c-map" href="{MAPS}">{I_MAP}<b>Cómo llegar</b><span>Parquesol, Valladolid</span></a>
 <a class="tarjeta c-ig" href="{IG}">{I_IG}<b>Instagram</b><span>@obradorbalbino</span></a>
 </div>
-<div class="visita" style="padding-bottom:clamp(56px,8vw,96px)">
+<div class="visita" style="padding-bottom:clamp(36px,5vw,64px)">
 <div><h2 style="margin-bottom:18px">Horario</h2>{ESTADO}{HORARIO}</div>
 <iframe class="mapa" src="{EMBED}" title="Mapa de Obrador Balbino" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></div>

@@ -42,7 +42,7 @@ p{margin:0 0 1em}
 .burger span{display:block;height:1.5px;background:currentColor;margin:6px 0}
 
 /* Inicio */
-.portada{padding:clamp(32px,5vh,72px) 0 clamp(48px,7vw,96px)}
+.portada{padding:clamp(24px,4vh,48px) 0 clamp(32px,4vw,56px)}
 .portada .envoltura{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
 .portada h1{font-size:clamp(54px,8.4vw,112px);font-weight:340;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 144;line-height:.96;letter-spacing:-.02em}
 .raya{height:14px;margin:26px 0 28px;max-width:300px;border-radius:2px;
@@ -53,48 +53,48 @@ p{margin:0 0 1em}
 .punto{width:9px;height:9px;border-radius:50%;background:var(--abierto);flex:none}
 .punto.no{background:var(--cerrado)}
 .portada figure{margin:0;position:relative}
-.portada figure img{width:100%;aspect-ratio:4/5;max-height:calc(100vh - 150px);min-height:420px;object-fit:cover;border-radius:10px}
+.portada figure img{width:100%;aspect-ratio:4/5;max-height:calc(100vh - 130px);min-height:380px;object-fit:cover;border-radius:10px}
 .portada figcaption{position:absolute;left:16px;bottom:16px;font-size:13px;color:#fff;background:rgba(31,42,68,.55);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
 
-.seccion{padding:clamp(56px,8vw,104px) 0}
+.seccion{padding:clamp(36px,5vw,64px) 0}
 .seccion.avena{background:var(--avena)}
-.cabecera-s{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.cabecera-s{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px;flex-wrap:wrap}
 .cabecera-s p{margin:0;max-width:30em;color:var(--tinta-2)}
 .oficio{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .oficio a{text-decoration:none;display:block}
-.oficio img{aspect-ratio:3/4;object-fit:cover;border-radius:8px;width:100%}
+.oficio img{aspect-ratio:1/1;object-fit:cover;border-radius:8px;width:100%}
 .oficio h3{margin-top:14px;font-size:22px}
 .oficio p{font-size:15px;color:var(--tinta-2);margin:6px 0 0}
 
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.dos img{border-radius:10px;width:100%;aspect-ratio:1/1;object-fit:cover}
+.dos img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}
 .cita{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72;font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:350;margin:18px 0 22px}
 
 .visita{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
 .horario{width:100%;border-collapse:collapse;font-size:16px}
-.horario td{padding:11px 0;border-bottom:1px solid var(--avena-2)}
+.horario td{padding:8px 0;border-bottom:1px solid var(--avena-2)}
 .horario td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .horario tr.hoy td{font-weight:700}
 .horario tr.hoy td:first-child::after{content:" · hoy";font-weight:500;color:var(--corteza)}
 .estado{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:600}
-.mapa{border:0;width:100%;height:100%;min-height:320px;border-radius:10px;filter:saturate(.75)}
+.mapa{border:0;width:100%;height:100%;min-height:280px;border-radius:10px;filter:saturate(.75)}
 
 /* Catálogo */
-.cab-pagina{padding:clamp(40px,6vw,72px) 0 clamp(24px,3vw,36px)}
+.cab-pagina{padding:clamp(28px,4vw,48px) 0 clamp(16px,2vw,24px)}
 .cab-pagina h1{font-size:clamp(42px,6vw,72px)}
 .cab-pagina .lead{margin-top:16px}
-.familia{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--avena-2)}
+.familia{padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--avena-2)}
 .familia .envoltura{display:grid;grid-template-columns:minmax(220px,1fr) 2.4fr;gap:clamp(24px,4vw,56px)}
 .familia h2{font-size:clamp(28px,3vw,36px)}
 .familia .txt p{color:var(--tinta-2);margin-top:12px}
 .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .fotos figure{margin:0}
-.fotos img{aspect-ratio:4/5;object-fit:cover;border-radius:8px;width:100%}
+.fotos img{aspect-ratio:1/1;object-fit:cover;border-radius:8px;width:100%}
 .fotos figcaption{font-size:14px;color:var(--tinta-2);margin-top:8px}
 
 /* Contacto */
-.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 40px}
-.tarjeta{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:16px;text-decoration:none;
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:4px 0 28px}
+.tarjeta{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:16px;text-decoration:none;
   background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.4));border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 8px 28px rgba(31,42,68,.07);backdrop-filter:blur(10px)}
 .tarjeta:hover{background:#fff}
 .tarjeta b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 48;font-weight:400;font-size:24px}
@@ -102,7 +102,7 @@ p{margin:0 0 1em}
 .tarjeta svg{width:24px;height:24px;margin-bottom:8px;color:var(--corteza)}
 
 /* Encargos: ticket */
-.encargo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:clamp(56px,8vw,96px)}
+.encargo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:clamp(36px,5vw,64px)}
 form.pedido{display:grid;gap:18px}
 form.pedido label{display:grid;gap:6px;font-size:15px;font-weight:600}
 form.pedido input,form.pedido select,form.pedido textarea{font:inherit;font-weight:400;font-size:16px;color:var(--tinta);background:#fff;border:1px solid var(--avena-2);border-radius:10px;padding:12px 14px;min-height:48px}
@@ -125,7 +125,7 @@ form.pedido textarea{min-height:96px;resize:vertical}
 .ticket .pie-t{text-align:center;font-size:12px;color:#666;margin-top:8px}
 
 /* Pie */
-.pie{background:var(--tinta);color:#dfe2ea;padding:56px 0 40px;font-size:15px}
+.pie{background:var(--tinta);color:#dfe2ea;padding:40px 0 28px;font-size:15px}
 .pie .envoltura{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 .pie .marca{color:#fff;font-size:28px}
 .pie a{color:#fff}
@@ -173,16 +173,16 @@ form.pedido textarea{min-height:96px;resize:vertical}
 @keyframes tira{to{transform:translateX(-50%)}}
 .pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .pilares div{border-top:1px solid var(--tinta);padding-top:16px}
-.pilares h3{font-size:24px}.pilares p{color:var(--tinta-2);font-size:15px;margin:8px 0 0}
+.pilares h3{font-size:22px}.pilares p{color:var(--tinta-2);font-size:15px;margin:8px 0 0}
 .marco{overflow:hidden;border-radius:8px}
 .marco img{transition:transform .7s cubic-bezier(.2,.7,.2,1);border-radius:0!important}
 a:hover .marco img,.marco:hover img{transform:scale(1.05)}
-.temporada{background:var(--tinta);color:var(--harina);padding:clamp(40px,6vw,64px) 0;position:relative;overflow:hidden}
+.temporada{background:var(--tinta);color:var(--harina);padding:clamp(28px,4vw,44px) 0;position:relative;overflow:hidden}
 .temporada::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--harina) 0 6px,transparent 6px 15px);opacity:.5}
 .temporada .envoltura{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .temporada p{margin:10px 0 0;color:#cfd4e0;max-width:34em}
 .nota{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--tinta)}
-.res{margin:0;background:#fff;border-radius:16px;padding:26px 26px 22px;border:1px solid rgba(31,42,68,.06);box-shadow:0 8px 24px rgba(31,42,68,.06)}
+.res{margin:0;background:#fff;border-radius:16px;padding:20px 22px 18px;border:1px solid rgba(31,42,68,.06);box-shadow:0 8px 24px rgba(31,42,68,.06)}
 .res blockquote{margin:10px 0 14px;font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 36;font-size:19px;line-height:1.45}
 .res figcaption{font-size:14px;color:var(--tinta-2)}
 .estrellas{color:#e0a526;letter-spacing:2px}
@@ -192,7 +192,7 @@ a:hover .marco img,.marco:hover img{transform:scale(1.05)}
 .carrusel:hover .carrusel-in,.carrusel:focus-within .carrusel-in{animation-play-state:paused}
 .carrusel .res{width:360px;flex:none}
 /* galería fijada que pasa en horizontal con el scroll (solo en Pan y dulces) */
-.pin{height:300vh;position:relative}
+.pin{height:220vh;position:relative}
 .pin-sticky{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:center;gap:24px;overflow:hidden}
 .pin-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.pin-cab p{margin:0;color:var(--tinta-2)}
 .pin-pista{display:flex;gap:18px;padding-left:max(var(--pad),calc((100vw - var(--ancho))/2 + var(--pad)));will-change:transform}
@@ -220,11 +220,11 @@ a:hover .marco img,.marco:hover img{transform:scale(1.05)}
 .faq summary::after{content:"+";position:absolute;right:4px;top:10px;font:300 28px var(--sans);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--tinta-2);margin:0 0 16px;animation:sube .4s both}
-@media (max-width:900px){.pilares{grid-template-columns:1fr 1fr}.t4{grid-template-columns:1fr 1fr}.res-dos,.faq-env{grid-template-columns:1fr}.pin{height:240vh}.pin-pista figure{width:min(52vw,260px)}}
+@media (max-width:900px){.pilares{grid-template-columns:1fr 1fr;gap:20px}.t4{grid-template-columns:1fr 1fr}.res-dos,.faq-env{grid-template-columns:1fr}.pin{height:240vh}.pin-pista figure{width:min(52vw,260px)}}
 @media (prefers-reduced-motion:reduce){.entra>*,.entra-f,.raya,.tira-in,.carrusel-in{animation:none}.aparece .marco{clip-path:none;opacity:1}.pin{height:auto}.pin-sticky{position:static;height:auto}.pin-pista{overflow-x:auto}}
 
 .cab .marca img{height:54px;width:auto}
 .pie .marca img{height:64px;width:auto}
 @media (max-width:900px){.cab .marca img{height:44px}}
-.tienda-fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tienda-fotos figure{margin:0}.tienda-fotos img{width:100%;aspect-ratio:4/5;object-fit:cover}.tienda-fotos figcaption{margin-top:10px;font-size:15px;color:var(--tinta-2)}
+.tienda-fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tienda-fotos figure{margin:0}.tienda-fotos img{width:100%;aspect-ratio:4/3;object-fit:cover}.tienda-fotos figcaption{margin-top:10px;font-size:15px;color:var(--tinta-2)}
 @media (max-width:600px){.tienda-fotos{grid-template-columns:1fr}}
