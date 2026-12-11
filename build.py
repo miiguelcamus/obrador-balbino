@@ -29,14 +29,14 @@ def pagina(fich, titulo, desc, cuerpo):
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 </head><body>
 <header class="cab"><div class="envoltura">
-<a class="marca" href="index.html?v={V}">Balbino<small>Obrador · Pan artesanal</small></a>
+<a class="marca" href="index.html?v={V}"><img src="img/logo.png?v={V}" alt="Balbino · Obrador artesano" width="600" height="203"></a>
 <nav class="menu" id="menu" aria-label="Principal">{menu}</nav>
 <div class="acciones"><a class="vidrio" href="tel:+34{TEL}" aria-label="Llamar al {TELF}">{I_TEL}<span class="txt">Llamar</span></a><a class="vidrio encargar{" activo" if fich=="encargos.html" else ""}" href="encargos.html?v={V}">Encargar</a></div>
 <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <main>{cuerpo}</main>
 <footer class="pie"><div class="envoltura">
-<div><a class="marca" href="index.html?v={V}">Balbino</a><p style="margin-top:12px;max-width:26em">Pan de masa madre, empanadas y magdalenas caseras, hechos cada día en nuestro obrador de Parquesol.</p></div>
+<div><a class="marca" href="index.html?v={V}"><img src="img/logo-claro.png?v={V}" alt="Balbino · Obrador artesano" width="600" height="203"></a><p style="margin-top:12px;max-width:26em">Pan de masa madre, empanadas y magdalenas caseras, hechos cada día en nuestro obrador de Parquesol.</p></div>
 <div><p><b>Dónde estamos</b></p><p>{DIR}<br>{CP}</p><p><a href="{MAPS}">Cómo llegar</a></p></div>
 <div><p><b>Contacto</b></p><p><a href="tel:+34{TEL}">{TELF}</a></p><p><a href="{IG}">Instagram @obradorbalbino</a></p></div>
 <p class="final">Obrador Balbino · Valladolid</p>

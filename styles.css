@@ -222,3 +222,7 @@ a:hover .marco img,.marco:hover img{transform:scale(1.05)}
 .faq details p{color:var(--tinta-2);margin:0 0 16px;animation:sube .4s both}
 @media (max-width:900px){.pilares{grid-template-columns:1fr 1fr}.t4{grid-template-columns:1fr 1fr}.res-dos,.faq-env{grid-template-columns:1fr}.pin{height:240vh}.pin-pista figure{width:min(52vw,260px)}}
 @media (prefers-reduced-motion:reduce){.entra>*,.entra-f,.raya,.tira-in,.carrusel-in{animation:none}.aparece .marco{clip-path:none;opacity:1}.pin{height:auto}.pin-sticky{position:static;height:auto}.pin-pista{overflow-x:auto}}
+
+.cab .marca img{height:54px;width:auto}
+.pie .marca img{height:64px;width:auto}
+@media (max-width:900px){.cab .marca img{height:44px}}
