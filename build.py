@@ -31,7 +31,7 @@ def pagina(fich, titulo, desc, cuerpo):
 <header class="cab"><div class="envoltura">
 <a class="marca" href="index.html?v={V}"><img src="img/logo.png?v={V}" alt="Balbino · Obrador artesano" width="600" height="203"></a>
 <nav class="menu" id="menu" aria-label="Principal">{menu}</nav>
-<div class="acciones"><a class="vidrio" href="tel:+34{TEL}" aria-label="Llamar al {TELF}">{I_TEL}<span class="txt">Llamar</span></a><a class="vidrio encargar{" activo" if fich=="encargos.html" else ""}" href="encargos.html?v={V}">Encargar</a></div>
+<div class="acciones"><a class="vidrio encargar{" activo" if fich=="encargos.html" else ""}" href="encargos.html?v={V}">Encargar</a></div>
 <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <main>{cuerpo}</main>
