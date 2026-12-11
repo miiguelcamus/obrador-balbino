@@ -262,6 +262,10 @@ contacto = f'''<section class="cab-pagina"><div class="envoltura"><h1>Contacto</
 <h2>Preguntas frecuentes</h2>
 <div class="faq">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)}</div>
 </div></section>
+<section class="seccion avena tienda-s"><div class="envoltura">
+<div class="cabecera-s"><h2>Nuestra tienda</h2><p>Calle Juan Martínez Villergas, 8, en Parquesol. Busca el cartel de Balbino.</p></div>
+<div class="tienda-fotos"><figure class="aparece"><div class="marco"><img src="img/fachada-900.webp" alt="Fachada de Obrador Balbino con su cartel y el escaparate" loading="lazy" width="900" height="1125"></div><figcaption>La fachada</figcaption></figure><figure class="aparece"><div class="marco"><img src="img/tienda-900.webp" alt="Interior de la tienda con el mostrador y las vitrinas" loading="lazy" width="640" height="1138"></div><figcaption>Dentro del obrador</figcaption></figure></div>
+</div></section>
 <section class="temporada"><div class="envoltura"><div><h2>¿Quieres encargar algo?</h2><p>Dinos qué necesitas y para qué día.</p></div><a class="vidrio encargar" href="encargos.html?v={V}">Encargar</a></div></section>'''
 
 D = 'Obrador Balbino, panadería artesana en Parquesol (Valladolid): pan de masa madre y fermentación lenta, empanadas artesanas y magdalenas caseras.'
