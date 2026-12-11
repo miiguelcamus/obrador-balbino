@@ -35,6 +35,17 @@
       var msg='Hola, quiero hacer un encargo:\n'+(sel.length?'- '+sel.join('\n- ')+'\n':'')+(det?det+'\n':'')+'Recogida: '+fmt(fecha.value)+(f.hora.value?' sobre las '+f.hora.value:'')+'\nNombre: '+f.nombre.value.trim()+'\nTeléfono: '+f.tel.value.trim();
       location.href='https://wa.me/34673120771?text='+encodeURIComponent(msg)});
   }
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Fotos que aparecen al llegar (Pan y dulces)
+  var ap=$$('.aparece');
+  if(ap.length){if(reduce||!('IntersectionObserver' in window))ap.forEach(function(e){e.classList.add('visto')});else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});ap.forEach(function(e,i){e.style.transitionDelay=(i%3)*90+'ms';e.querySelector('.marco').style.transitionDelay=(i%3)*90+'ms';io.observe(e)})}}
+  // Galería fijada que pasa en horizontal
+  var pin=$('[data-pin]');
+  if(pin&&!reduce){var pista=$('.pin-pista',pin),barra=$('.pin-barra span',pin),tick=false;
+    var mueve=function(){tick=false;var r=pin.getBoundingClientRect(),tot=pin.offsetHeight-innerHeight+72,p=Math.min(1,Math.max(0,-r.top/(tot||1)));
+      var max=pista.scrollWidth-innerWidth+40;pista.style.transform='translate3d('+(-p*Math.max(0,max))+'px,0,0)';barra.style.transform='scaleX('+p+')'};
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(mueve)}},{passive:true});addEventListener('resize',mueve);mueve()}
   // Anti-caché: si sube la versión, recarga
   var V=(document.querySelector('link[href*="styles.css?v="]')||{}).href;V=V?V.split('v=')[1]:'';
   setInterval(function(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){if(V&&t.trim()&&t.trim()!==V)location.reload()}).catch(function(){})},60000);

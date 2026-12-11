@@ -18,7 +18,7 @@ I_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 I_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
 I_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>'
 
-PAGS = [('index.html', 'Inicio'), ('pan.html', 'Pan y dulces'), ('encargos.html', 'Encargos'), ('visita.html', 'Visítanos')]
+PAGS = [('index.html', 'Inicio'), ('pan.html', 'Pan y dulces'), ('contacto.html', 'Contacto')]
 
 def pagina(fich, titulo, desc, cuerpo):
     menu = ''.join(f'<a href="{f}?v={V}"{" aria-current=page" if f == fich else ""}>{n}</a>' for f, n in PAGS)
@@ -31,7 +31,7 @@ def pagina(fich, titulo, desc, cuerpo):
 <header class="cab"><div class="envoltura">
 <a class="marca" href="index.html?v={V}">Balbino<small>Obrador · Pan artesanal</small></a>
 <nav class="menu" id="menu" aria-label="Principal">{menu}</nav>
-<div class="acciones"><a class="vidrio" href="tel:+34{TEL}" aria-label="Llamar al {TELF}">{I_TEL}<span class="txt">Llamar</span></a><a class="vidrio lleno" href="{WA}" aria-label="Escribir por WhatsApp">{I_WA}<span class="txt">WhatsApp</span></a></div>
+<div class="acciones"><a class="vidrio" href="tel:+34{TEL}" aria-label="Llamar al {TELF}">{I_TEL}<span class="txt">Llamar</span></a><a class="vidrio encargar{" activo" if fich=="encargos.html" else ""}" href="encargos.html?v={V}">Encargar</a></div>
 <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <main>{cuerpo}</main>
@@ -86,12 +86,12 @@ inicio = f'''
 <div><h2>Cuatro generaciones haciendo pan</h2>
 <p class="cita">Masa madre, fermentación lenta y el oficio de cuatro generaciones de panaderos.</p>
 <p class="lead">Estamos en la calle Juan Martínez Villergas, en Parquesol. Pasa a por pan recién hecho, empanadas o una docena de magdalenas.</p>
-<a class="vidrio" href="visita.html?v={V}">Horario y cómo llegar</a></div>
+<a class="vidrio" href="contacto.html?v={V}">Horario y cómo llegar</a></div>
 </div></section>
 
 <section class="seccion avena"><div class="envoltura visita">
 <div><h2 style="margin-bottom:18px">Horario</h2>{ESTADO}{HORARIO}</div>
-<div><h2 style="margin-bottom:18px">Encargos</h2><p class="lead">Roscones, tartas, empanadas o pan para una comida: dinos qué necesitas y para qué día, y te confirmamos por teléfono.</p><a class="vidrio lleno" href="encargos.html?v={V}">Hacer un encargo</a></div>
+<div><h2 style="margin-bottom:18px">Encargos</h2><p class="lead">Roscones, tartas, empanadas o pan para una comida: dinos qué necesitas y para qué día, y te confirmamos por teléfono.</p><a class="vidrio lleno" href="encargos.html?v={V}">Encargar</a></div>
 </div></section>
 '''
 
@@ -111,7 +111,7 @@ pan = f'''<section class="cab-pagina"><div class="envoltura"><h1>Pan y dulces</h
 ''' + ''.join(f'''<section class="familia" id="{k}">{''.join(f'<span id="{a}"></span>' for a in anclas.get(k, []))}<div class="envoltura">
 <div class="txt"><h2>{t}</h2><p>{d}</p></div>
 <div class="fotos">{''.join(foto(n, a, c) for n, a, c in fs)}</div>
-</div></section>''' for k, t, d, fs in fam) + f'''<section class="seccion"><div class="envoltura" style="text-align:center"><h2>¿Quieres reservar algo?</h2><p class="lead" style="margin:14px auto 24px">Encárgalo y pásate a recogerlo cuando te venga bien.</p><a class="vidrio lleno" href="encargos.html?v={V}">Hacer un encargo</a></div></section>'''
+</div></section>''' for k, t, d, fs in fam) + f'''<section class="seccion"><div class="envoltura" style="text-align:center"><h2>¿Quieres reservar algo?</h2><p class="lead" style="margin:14px auto 24px">Encárgalo y pásate a recogerlo cuando te venga bien.</p><a class="vidrio lleno" href="encargos.html?v={V}">Encargar</a></div></section>'''
 
 # ---------- Encargos ----------
 prods = ['Pan de masa madre', 'Barras', 'Empanada', 'Magdalenas', 'Bollería', 'Pastas', 'Tarta', 'Roscón', 'Otro']
@@ -153,11 +153,122 @@ visita = f'''<section class="cab-pagina"><div class="envoltura"><h1>Visítanos</
 <iframe class="mapa" src="{EMBED}" title="Mapa de Obrador Balbino" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></div>'''
 
+# ================= v2: más completa y con movimiento =================
+I_IG2 = I_IG
+RESENAS = [
+ ('Juan', 'Excelente lugar para comprar el pan y bollería, tiene desde empanadas hasta tartas por encargo. La atención al cliente es estupenda.'),
+ ('Albi', 'Una panadería donde elaboran todo artesanalmente. Las empanadas, increíbles. ¡Las milhojas! Da gusto entrar y que te reciban así.'),
+ ('Señor O', 'Panadería artesana de las que ya no quedan. Sus magdalenas de naranja son simplemente espectaculares, y la empanada de atún con huevo, de otro nivel.'),
+ ('Gustavo M.', 'Magníficos bizcochos de chocolate, naranja y yogur, inmejorable atención. ¡Enhorabuena y gracias por seguir haciendo dulcería artesanal!'),
+ ('José Antonio S.', 'Compro casi todos los días. La calidad del pan y de la bollería es notable. Otro producto estrella son sus magdalenas.'),
+ ('Ángel', 'No busques más, este es el mejor obrador de Parquesol. He probado el pan, los saladitos, los lazos, las magdalenas de yogur y de aceite y la empanada de atún.'),
+ ('Sara D.', '¡Un obrador de 10! Todo buenísimo: el pan, las magdalenas, las pastas... Además, el trato es inmejorable.'),
+ ('Eva R.', 'Nos encantan todos sus productos, tienen auténticas delicias, todo artesanal y riquísimo.'),
+]
+def resena(n, t):
+    return f'<figure class="res"><div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>{t}</blockquote><figcaption>{n} · reseña de Google</figcaption></figure>'
+
+TIRA = ['croissants', 'magdalenas', 'empanada', 'hogazas', 'pastas', 'napolitanas', 'bunuelos', 'pasteles-chocolate', 'salados', 'bizcochos', 'magdalenas-chocolate', 'barras']
+tira = '<div class="tira" aria-hidden="true"><div class="tira-in">' + ''.join(f'<img src="img/{n}-900.webp" alt="" loading="lazy">' for n in TIRA * 2) + '</div></div>'
+
+PILARES = [('Masa madre', 'La base de nuestro pan.'), ('Fermentación lenta', 'Le damos al pan el tiempo que necesita.'),
+           ('Cuarta generación', 'Una familia de panaderos.'), ('Hecho aquí', 'Todo sale de nuestro obrador de Parquesol.')]
+pilares = '<div class="pilares">' + ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in PILARES) + '</div>'
+
+inicio = f'''
+<section class="portada"><div class="envoltura">
+<div class="entra">
+<h1>Obrador<br>Balbino</h1>
+<div class="raya" aria-hidden="true"></div>
+<p class="lead">Pan de masa madre y fermentación lenta. Cuarta generación de panaderos, en Parquesol.</p>
+<div class="botones"><a class="vidrio lleno" href="pan.html?v={V}">Ver el pan y los dulces</a><a class="vidrio" href="{MAPS}">{I_MAP}Cómo llegar</a></div>
+<p class="dato" data-estado><span class="punto"></span><span>Consultando horario…</span></p>
+</div>
+<figure class="entra-f"><img src="img/pan-masa-madre-900.webp" alt="Pan de masa madre cortado, con la miga alveolada" width="900" height="1200" fetchpriority="high"><figcaption>Pan de masa madre del obrador</figcaption></figure>
+</div></section>
+{tira}
+<section class="seccion"><div class="envoltura">{pilares}</div></section>
+
+<section class="seccion avena"><div class="envoltura">
+<div class="cabecera-s"><h2>Lo que sale del horno</h2><p>Todo se elabora en nuestro obrador, cada día.</p></div>
+<div class="oficio">{''.join(f'<a href="pan.html?v={V}#{n}"><div class="marco"><img src="img/{n}-900.webp" alt="{a}" loading="lazy" width="900" height="1200"></div><h3>{t}</h3><p>{d}</p></a>' for n, a, t, d in oficio)}</div>
+</div></section>
+
+<section class="temporada"><div class="envoltura">
+<div><h2>Roscón de Reyes</h2><p>Lo hacemos de forma artesanal en el obrador. Encárgalo con tiempo y pásate a recogerlo.</p></div>
+<a class="vidrio encargar" href="encargos.html?v={V}">Encargar roscón</a>
+</div></section>
+
+<section class="seccion"><div class="envoltura dos">
+<div class="marco"><img src="img/regalo-900.webp" alt="Bolsa de dulces de Obrador Balbino con lazo rojo" loading="lazy" width="640" height="1138"></div>
+<div><h2>Cuatro generaciones haciendo pan</h2>
+<p class="cita">Masa madre, fermentación lenta y el oficio de cuatro generaciones de panaderos.</p>
+<p class="lead">Estamos en la calle Juan Martínez Villergas, en Parquesol. Pasa a por pan recién hecho, empanadas o una docena de magdalenas.</p>
+<a class="vidrio" href="contacto.html?v={V}">Horario y cómo llegar</a></div>
+</div></section>
+
+<section class="seccion avena"><div class="envoltura">
+<div class="cabecera-s"><h2>Lo que dicen de nosotros</h2><p><b class="nota">4,7</b> de 5 en Google, con 18 reseñas.</p></div>
+<div class="res-dos">{resena(*RESENAS[2])}{resena(*RESENAS[6])}</div>
+<p style="margin-top:28px"><a class="vidrio" href="contacto.html?v={V}#resenas">Leer más reseñas</a></p>
+</div></section>
+
+<section class="seccion"><div class="envoltura visita">
+<div><h2 style="margin-bottom:18px">Horario</h2>{ESTADO}{HORARIO}</div>
+<div><h2 style="margin-bottom:18px">Encargos</h2><p class="lead">Tartas, roscones, empanadas o pan para una comida: dinos qué necesitas y para qué día, y te confirmamos por teléfono.</p><a class="vidrio encargar" href="encargos.html?v={V}">Encargar</a></div>
+</div></section>
+'''
+
+# ---- Pan y dulces: galería fijada que pasa en horizontal + familias con aparición
+GAL = [('hogazas', 'Hogazas de masa madre'), ('empanada-corte', 'Empanada artesana'), ('magdalenas', 'Magdalenas caseras'), ('croissants', 'Croissants'),
+       ('pasteles-chocolate', 'Pasteles'), ('salados', 'Saladitos'), ('pastas', 'Pastas'), ('bunuelos', 'Buñuelos')]
+galeria = f'''<section class="pin" data-pin><div class="pin-sticky">
+<div class="envoltura pin-cab"><h2>Del obrador al mostrador</h2><p>Desliza hacia abajo para ver lo que hacemos.</p></div>
+<div class="pin-pista">{''.join(f'<figure><img src="img/{n}-900.webp" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c in GAL)}</div>
+<div class="envoltura"><div class="pin-barra"><span></span></div></div>
+</div></section>'''
+fam.insert(4, ('saladitos', 'Saladitos', 'Para picar o para una celebración.', [('salados', 'Saladitos de hojaldre', 'Saladitos')]))
+fam[5][3][:] = [('pastas', 'Pastas con guinda', 'Pastas'), ('pastas-chocolate', 'Pastas bañadas en chocolate', 'Pastas de chocolate'), ('pasteles-chocolate', 'Pasteles rellenos de nata', 'Pasteles de nata'), ('bunuelos', 'Buñuelos', 'Buñuelos'),
+               ('bizcochos', 'Bizcochos', 'Bizcochos'), ('pasteles', 'Pasteles rellenos', 'Pasteles'), ('pastel', 'Pastel de capas con chocolate', 'Pasteles de capas')]
+pan = f'''<section class="cab-pagina"><div class="envoltura"><h1>Pan y dulces</h1><p class="lead">Lo que hacemos en el obrador. Las fotos son nuestras; lo que hay cada día puede variar, así que si buscas algo concreto, llámanos.</p></div></section>
+{galeria}''' + ''.join(f'''<section class="familia" id="{k}">{''.join(f'<span id="{a}"></span>' for a in anclas.get(k, []))}<div class="envoltura">
+<div class="txt"><h2>{t}</h2><p>{d}</p></div>
+<div class="fotos">{''.join(f'<figure class="aparece"><div class="marco"><img src="img/{n}-900.webp" alt="{a}" loading="lazy"></div><figcaption>{c}</figcaption></figure>' for n, a, c in fs)}</div>
+</div></section>''' for k, t, d, fs in fam) + f'''<section class="seccion"><div class="envoltura" style="text-align:center"><h2>¿Quieres reservar algo?</h2><p class="lead" style="margin:14px auto 24px">Encárgalo y pásate a recogerlo cuando te venga bien.</p><a class="vidrio encargar" href="encargos.html?v={V}">Encargar</a></div></section>'''
+
+# ---- Contacto
+FAQ = [('¿Hacéis tartas y roscones por encargo?', 'Sí. Puedes encargarlos desde la página de encargos, por WhatsApp o llamando al ' + TELF + '. Te confirmamos el día y la hora de recogida.'),
+       ('¿Abrís los fines de semana?', 'Sí: sábados y domingos, de 9:00 a 15:00. De lunes a viernes abrimos de 8:00 a 15:00 y de 17:15 a 21:15.'),
+       ('¿Dónde estáis exactamente?', 'En la calle Juan Martínez Villergas, 8, en Parquesol (Valladolid).'),
+       ('¿Cómo se paga un encargo?', 'Se paga al recogerlo en el obrador. No hace falta pagar nada por adelantado.')]
+contacto = f'''<section class="cab-pagina"><div class="envoltura"><h1>Contacto</h1><p class="lead">{DIR}, {CP}. Llámanos, escríbenos o pásate por el obrador.</p></div></section>
+<div class="envoltura">
+<div class="tarjetas t4">
+<a class="tarjeta c-tel" href="tel:+34{TEL}">{I_TEL}<b>Llamar</b><span>{TELF}</span></a>
+<a class="tarjeta c-wa" href="{WA}">{I_WA}<b>WhatsApp</b><span>Escríbenos</span></a>
+<a class="tarjeta c-map" href="{MAPS}">{I_MAP}<b>Cómo llegar</b><span>Parquesol, Valladolid</span></a>
+<a class="tarjeta c-ig" href="{IG}">{I_IG}<b>Instagram</b><span>@obradorbalbino</span></a>
+</div>
+<div class="visita" style="padding-bottom:clamp(56px,8vw,96px)">
+<div><h2 style="margin-bottom:18px">Horario</h2>{ESTADO}{HORARIO}</div>
+<iframe class="mapa" src="{EMBED}" title="Mapa de Obrador Balbino" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div></div>
+<section class="seccion avena" id="resenas"><div class="envoltura">
+<div class="cabecera-s"><h2>Reseñas</h2><p><b class="nota">4,7</b> de 5 en Google, con 18 reseñas.</p></div>
+</div>
+<div class="carrusel" aria-label="Reseñas de clientes"><div class="carrusel-in">{''.join(resena(*r) for r in RESENAS)}{''.join(resena(*r).replace('<figure class="res"', '<figure class="res" aria-hidden="true"') for r in RESENAS)}</div></div>
+</section>
+<section class="seccion"><div class="envoltura faq-env">
+<h2>Preguntas frecuentes</h2>
+<div class="faq">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)}</div>
+</div></section>
+<section class="temporada"><div class="envoltura"><div><h2>¿Quieres encargar algo?</h2><p>Dinos qué necesitas y para qué día.</p></div><a class="vidrio encargar" href="encargos.html?v={V}">Encargar</a></div></section>'''
+
 D = 'Obrador Balbino, panadería artesana en Parquesol (Valladolid): pan de masa madre y fermentación lenta, empanadas artesanas y magdalenas caseras.'
 for f, t, c in [('index.html', 'Obrador Balbino · Pan artesanal en Parquesol, Valladolid', inicio),
                 ('pan.html', 'Pan y dulces · Obrador Balbino', pan),
                 ('encargos.html', 'Encargos · Obrador Balbino', encargos),
-                ('visita.html', 'Visítanos · Obrador Balbino', visita)]:
+                ('contacto.html', 'Contacto · Obrador Balbino', contacto)]:
     open(os.path.join(B, f), 'w').write(pagina(f, t, D, c))
 from contador import inyecta
 print('páginas ok, contador en', inyecta(B, 'obrador-balbino'))
