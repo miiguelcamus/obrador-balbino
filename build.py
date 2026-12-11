@@ -207,16 +207,6 @@ inicio = f'''
 <a class="vidrio" href="contacto.html?v={V}">Horario y cómo llegar</a></div>
 </div></section>
 
-<section class="seccion avena"><div class="envoltura">
-<div class="cabecera-s"><h2>Lo que dicen de nosotros</h2><p><b class="nota">4,7</b> de 5 en Google, con 18 reseñas.</p></div>
-<div class="res-dos">{resena(*RESENAS[2])}{resena(*RESENAS[6])}</div>
-<p style="margin-top:28px"><a class="vidrio" href="contacto.html?v={V}#resenas">Leer más reseñas</a></p>
-</div></section>
-
-<section class="seccion"><div class="envoltura visita">
-<div><h2 style="margin-bottom:18px">Horario</h2>{ESTADO}{HORARIO}</div>
-<div><h2 style="margin-bottom:18px">Encargos</h2><p class="lead">Tartas, roscones, empanadas o pan para una comida: dinos qué necesitas y para qué día, y te confirmamos por teléfono.</p><a class="vidrio encargar" href="encargos.html?v={V}">Encargar</a></div>
-</div></section>
 '''
 
 # ---- Pan y dulces: galería fijada que pasa en horizontal + familias con aparición
@@ -264,7 +254,7 @@ contacto = f'''<section class="cab-pagina"><div class="envoltura"><h1>Contacto</
 </div></section>
 <section class="seccion avena tienda-s"><div class="envoltura">
 <div class="cabecera-s"><h2>Nuestra tienda</h2><p>Calle Juan Martínez Villergas, 8, en Parquesol. Busca el cartel de Balbino.</p></div>
-<div class="tienda-fotos"><figure class="aparece"><div class="marco"><img src="img/fachada-900.webp" alt="Fachada de Obrador Balbino con su cartel y el escaparate" loading="lazy" width="900" height="1125"></div><figcaption>La fachada</figcaption></figure><figure class="aparece"><div class="marco"><img src="img/tienda-900.webp" alt="Interior de la tienda con el mostrador y las vitrinas" loading="lazy" width="640" height="1138"></div><figcaption>Dentro del obrador</figcaption></figure></div>
+<div class="tienda-fotos una"><figure class="aparece"><div class="marco"><img src="img/fachada-900.webp" alt="Fachada de Obrador Balbino con su cartel y el escaparate" loading="lazy" width="900" height="1125"></div><figcaption>La fachada</figcaption></figure></div>
 </div></section>
 <section class="temporada"><div class="envoltura"><div><h2>¿Quieres encargar algo?</h2><p>Dinos qué necesitas y para qué día.</p></div><a class="vidrio encargar" href="encargos.html?v={V}">Encargar</a></div></section>'''
 
